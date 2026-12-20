@@ -1,35 +1,36 @@
 # InstAds Social Media Toolkit
 
-Which post should you repeat? A post with 72 actions from 1,200 accounts reached has a 6% engagement rate. One with 120 actions from 3,000 reached has a 4% rate. Choose the first for efficiency or the second for total interactions.
+[Open the calculators](https://instads-social-media-toolkit.blaze-sales-6848.chatgpt.site) · [InstAds](https://instads.agency/)
 
-Open **index.html** in your browser. Replace the examples with your numbers and save a text summary. The calculator runs offline and sends no metrics to a server.
+Seven free calculators for social media managers, plus two agent skills for creators. Open the live toolkit or download [index.html](index.html) and open it in a browser. No installation, login or API key required. Calculations happen in your browser.
 
-| Tool | Calculation |
-| --- | --- |
-| Engagement | Actions divided by reach for two posts, with the gap in percentage points |
-| Growth | Remaining net followers divided by weeks, rounded up |
-| Sponsorship | Higher of CPM value and production minimum, plus usage and exclusivity fees |
-| YouTube | Views multiplied by creator RPM per thousand |
-| Campaign budget | Daily spend after production and reserve, with projected clicks and conversions |
+## Compare your results
 
-Currency settings change the unit only. Estimates depend on your inputs. Use comparable posts and consistent time periods.
+Which post had the stronger engagement rate? 72 interactions from 1,200 accounts reached gives 6%, while 120 from 3,000 gives 4%. The first post leads by 2 percentage points despite its smaller audience.
+
+Select a metric and replace both example values. Switching metrics resets the form. Use data from the same reporting period and currency.
+
+| Metric | Formula | Example |
+| --- | --- | --- |
+| Engagement by reach | Interactions ÷ accounts reached | 375 ÷ 7,500 = 5% |
+| Follower growth | (Ending − starting) ÷ starting | (10,800 − 10,000) ÷ 10,000 = 8% |
+| Click-through rate | Link clicks ÷ impressions | 420 ÷ 20,000 = 2.1% |
+| Click-to-order rate | Attributed orders ÷ link clicks | 32 ÷ 800 = 4% |
+| Cost per click | Spend ÷ link clicks | ₹2,500 ÷ 500 = ₹5 |
+| Cost per thousand impressions | Spend ÷ impressions × 1,000 | ₹2,500 ÷ 50,000 × 1,000 = ₹50 |
+| Return on ad spend | Attributed revenue ÷ spend | ₹12,000 ÷ ₹3,000 = 4× |
+
+A zero denominator leaves the rate undefined. A negative growth rate means followers declined. ROAS measures revenue per unit of spend before costs.
 
 ## Agent skills
 
-Use the **creator-metrics** folder for rate and cost estimates or **content-studio** for bios and timed video plans. Each includes a SKILL.md file for compatible assistants. To install with the skills CLI, run `npx skills add instadsagency-glitch/instads-social-media-toolkit` from a local checkout and select your preferred assistant.
+- [Creator metrics](skills/creator-metrics/SKILL.md) for creator and campaign estimates.
+- [Content studio](skills/content-studio/SKILL.md) for bios and timed video plans.
 
-## Python example
-
-Run from the repository root with Python 3. No additional Python packages are required.
+Review the skill guides before installing. With the skills CLI, run:
 
 ```sh
-echo '{"mode":"engagement","basis":"reach","interactions":72,"reach":1200}' | python3 skills/creator-metrics/scripts/metrics.py
+npx skills add instadsagency-glitch/instads-social-media-toolkit
 ```
 
-Expected rate is 6%. The skill guide includes the other four input formats.
-
-Created by [InstAds](https://instads.agency).
-
-## Checks
-
-With Node.js installed, run `node test.js` in the repository root to check the five web formulas against their example values and edge cases. No dependency installation is needed.
+Use aggregate figures only. Never share passwords, tokens or personal follower lists.
