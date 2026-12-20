@@ -1,12 +1,22 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>Social Media Toolkit · InstAds</title>
+<meta name="description" content="Plan an InstAds campaign budget in INR. Calculate engagement by reach, follower growth, CTR, conversion, CPC, CPM and ROAS. Compare social campaigns with free, private tools from InstAds."><title>Social Media Toolkit · InstAds</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#152e2a;font:16px system-ui}main{max-width:990px;margin:auto;padding:4vw 24px}header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px}a{color:inherit}header a{text-decoration:none;font-size:23px;font-weight:800;letter-spacing:-1px}header b{background:#cbfa8d;border-radius:12px;padding:3px 9px;margin-right:6px}small,footer,p{color:#50625e;line-height:1.55}h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.055em;margin:52px 0 6px}nav{display:flex;flex-wrap:wrap;gap:7px;margin:28px 0 16px}button,input{font:inherit;color:inherit;border:1px solid #ccd5d0;border-radius:12px;padding:12px;background:white}button{cursor:pointer;font-size:14px;font-weight:600}button:hover{border-color:#25765c}button[aria-pressed=true]{background:#133d34;color:white}article{display:grid;grid-template-columns:1fr 1fr;gap:14px}section{background:white;padding:clamp(20px,4vw,40px);border-radius:22px}h2{margin:0 0 22px;letter-spacing:-.04em}label{display:block;font-size:14px;font-weight:600;margin-bottom:16px}input{display:block;margin-top:6px;width:100%;font-size:18px}aside{background:#133d34;color:white;padding:34px;border-radius:22px;display:flex;flex-direction:column;justify-content:center;background-image:repeating-radial-gradient(circle at 108% -28%,transparent 0 19px,#ffffff09 20px 21px)}output{color:#cbfa8d;font-size:clamp(38px,5vw,62px);font-weight:650;letter-spacing:-.05em;overflow-wrap:anywhere}aside p{color:#dbeae4}hr{width:100%;border:0;border-top:1px solid #ffffff40;margin:22px 0}footer{margin-top:22px;font-size:14px}@media(max-width:690px){article{grid-template-columns:1fr}main{padding:22px 14px}h1{margin-top:30px}aside{padding:24px}nav{margin-top:16px}button{padding:10px}footer{flex-wrap:wrap}}
-</style>
-<main><header><a href="https://instads.agency/" target="_blank" rel="noopener"><b>↗</b> InstAds</a><small>7 free calculators</small></header>
-<h1>Social Media Toolkit</h1><p>Choose a metric and replace the sample numbers with your campaign data.</p>
-<nav aria-label="Calculators"></nav><article><section><h2></h2><div id="fields"></div><button id="clear">Clear inputs</button> <button id="reset">Load example</button></section>
-<aside><strong id="metric"></strong><output aria-live="polite"></output><hr><div id="formula"></div><p id="hint"></p></aside></article>
+.guide{background:#fff;margin:16px 0;padding:22px;border-radius:18px;line-height:1.55}.guide p{margin:6px 0 0}.brand{padding:22px;background:#e2f2cf;border-radius:18px}.brand h2{margin:0;font-size:21px}.brand p{margin:8px 0 16px}.brand a{display:inline-block;padding:10px 14px;border-radius:10px;background:#133d34;color:white;font-weight:600;text-decoration:none;font-size:14px;margin:3px 4px 3px 0}.brand a:hover{text-decoration:underline}#share{margin-top:15px;background:none;color:white;align-self:flex-start}[hidden]{display:none!important}#planner{padding:clamp(14px,3vw,30px)}.controls,.cards{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}.controls select{display:block;margin-top:6px;width:100%;height:48px;border-radius:12px;border:1px solid #ccd5d0;background:white;color:inherit;padding:0 10px;font:inherit;font-size:16px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}.card{padding:20px;background:#f5f7f2;border-radius:16px;display:flex;flex-direction:column;align-items:flex-start;gap:7px}.card h3{margin:0;font-size:18px}.card strong{font-size:22px;letter-spacing:-.04em}.card a{margin-top:auto;background:#133d34;color:white;text-decoration:none;padding:10px 14px;font-weight:600;font-size:14px;border-radius:10px}.card a:hover{text-decoration:underline}.summary{background:#e2f2cf;padding:14px;border-radius:10px}#budgetTab{font-weight:700}#planner p{font-size:14px}#budgetShare{margin-top:12px}@media(max-width:650px){.controls,.cards{grid-template-columns:1fr}.controls{gap:0}.controls label{margin-bottom:10px}}</style>
+<main><header><a href="https://instads.agency/" target="_blank" rel="noopener"><b>↗</b> InstAds</a><small>8 free tools</small></header>
+<h1>Social Media Toolkit</h1><p>Find a campaign within your budget or check how your posts and ads are performing.</p>
+<nav aria-label="Calculators"></nav>
+<section id="planner" hidden><h2>Campaign budget calculator</h2>
+<div class="controls"><label>Total budget (₹)<input type="number" id="money" min="0" step="0.01" value="500"></label>
+<label>Platform<select id="network"><option value="">Both platforms</option><option>Instagram</option><option>YouTube</option></select></label>
+<label>Goal<select id="goal"><option value="">All goals</option><option value="Audience">Followers or subscribers</option><option>Views</option><option>Engagement</option><option>Bundles</option><option>Watch time</option></select></label></div>
+<div class="summary" id="summary" role="status"></div>
+<p>Compare one package at a time. Prices in INR checked on 20 December 2026. Options, add-ons and checkout currency can change your total. Confirm the price on InstAds before ordering.</p>
+<div class="cards" id="choices"></div><button id="budgetShare">Share budget calculator ↗</button></section>
+<article><section><h2></h2><div id="fields"></div><button id="clear">Clear inputs</button> <button id="reset">Load example</button></section>
+<aside><strong id="metric"></strong><output aria-live="polite"></output><hr><div id="formula"></div><p id="hint"></p><button id="share">Share this calculator ↗</button></aside></article>
+<div class="guide"><strong>How to use this result</strong><p id="advice"></p></div>
+<div class="brand"><h2>Planning your next social campaign?</h2><p>InstAds offers social media promotion packages for creators and businesses. Compare Instagram and YouTube campaign options, see current prices and check what each package includes.</p><a href="https://instads.agency/product-category/instagram-campaigns/" target="_blank" rel="noopener">Instagram campaigns ↗</a><a href="https://instads.agency/product-category/youtube-growth-campaigns/" target="_blank" rel="noopener">YouTube campaigns ↗</a><a href="https://instads.agency/shop-2/" target="_blank" rel="noopener">All campaigns ↗</a></div>
 <footer>Calculations stay in your browser. <a href="https://instads.agency/" target="_blank" rel="noopener">Visit instads.agency ↗</a></footer></main>
 <script>
 const metrics=[
@@ -20,10 +30,52 @@ const metrics=[
 ];
 const $=s=>document.querySelector(s);
 function calculate(i,a,b){return (i===1?a-b:a)/b*metrics[i][6]}
+const ids=['engagement','growth','ctr','conversion','cpc','cpm','roas'];
+const advice=[
+'Compare posts with similar reach. If a tutorial earns more saves per person than a product shot, try a second tutorial and compare the next seven days.',
+'Compare equal time periods. A shift from 5% to 8% is a gain of 3 percentage points. Check which posts attracted followers who stayed.',
+'Test two opening lines with the same audience and budget. Check the order rate too, since more clicks may not mean more buyers.',
+'If clicks rise but orders stay flat, check whether the landing page matches the offer. Test checkout on a phone before increasing spend.',
+'Multiply your profit per order before advertising by the fraction of clicks that convert. At ₹500 per order and 2% conversion, the break-even click cost is ₹10.',
+'Compare campaigns with similar audiences and placements. A lower cost per thousand impressions is useful only if those impressions reach the right people.',
+'Divide 1 by your contribution margin before ads as a decimal. At a 40% margin, break-even ROAS is 2.5× before fixed costs.'
+];
+const site='https://instads-social-media-toolkit.blaze-sales-6848.chatgpt.site/';
+const catalog=[["Instagram","100 Followers Mini","Audience",159,159,"https://instads.agency/product/premium-instagram-followers/"],["Instagram","Followers","Audience",849,59999,"https://instads.agency/product/premium-instagram-growth-campaign/"],["Instagram","Premium likes","Engagement",29,529,"https://instads.agency/product/instagram-mini-likes-campaign-likes-50/"],["Instagram","Post & Reel shares","Engagement",59,299,"https://instads.agency/product/post-reel-share-1000-high-quality/"],["Instagram","Reel & video views","Views",49,1999,"https://instads.agency/product/premium-instagram-views/"],["Instagram","Reel & Post Boost","Bundles",69,699,"https://instads.agency/product/reel-combo-likes-comments-views-campaign/"],["Instagram","Profile Booster","Bundles",299,3699,"https://instads.agency/product/profile-booster-campaign/"],["Instagram","Story views","Views",69,399,"https://instads.agency/product/story-views/"],["YouTube","Subscribers","Audience",389,18999,"https://instads.agency/product/youtube-subscribers/"],["YouTube","Video views","Views",69,4699,"https://instads.agency/product/youtube-views-campaign/"],["YouTube","Video Booster","Bundles",249,1399,"https://instads.agency/product/youtube-booster-campaign/"],["YouTube","Video likes","Engagement",59,599,"https://instads.agency/product/youtube-100-likes-campaigns/"],["YouTube","Live stream views","Views",149,22999,"https://instads.agency/product/youtube-live-stream-views-campaign/"],["YouTube","Watch time · 30+ min videos","Watch time",499,11999,"https://instads.agency/product/youtube-watch-time-campaign/"]];
+const money=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});
+function matches(amount,net,goal){
+ const all=catalog.filter(p=>(!net||net===p[0])&&(!goal||goal===p[2])).sort((a,b)=>a[3]-b[3]);
+ return [all,all.filter(p=>amount>=p[3])];
+}
+function source(){return location.hostname.endsWith('github.io')?'github_pages':location.hostname.endsWith('chatgpt.site')?({github:'github_readme',google:'google_sites',instads:'instads_website'}[new URLSearchParams(location.search).get('from')]||'chatgpt_sites'):'toolkit_download'}
+function showBudget(){
+ const amount=$('#money').valueAsNumber,net=$('#network').value,goal=$('#goal').value;
+ const [all,fit]=matches(amount,net,goal),status=$('#summary'),box=$('#choices');box.replaceChildren();
+ if(!Number.isFinite(amount)||amount<0||amount>Number.MAX_SAFE_INTEGER||!$('#money').validity.valid){status.textContent='Enter a nonnegative budget in rupees with up to two decimal places.';return}
+ if(!all.length){status.textContent='No matching campaign in this selection. Choose another goal or both platforms.';return}
+ if(!fit.length){status.textContent='The lowest listed price is '+money(all[0][3])+' for '+all[0][0]+' '+all[0][1]+'. That is '+money(all[0][3]-amount)+' above your budget.';return}
+ status.textContent=fit.length+' of '+all.length+' packages start within '+money(amount)+'. Lowest price first.';
+ for(const [network,title,goal,low,high,url] of fit){
+ const wrap=document.createElement('div');wrap.className='card';
+ const add=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;wrap.append(el);return el};
+ add('small',network+' · '+goal);add('h3',title);add('strong',money(low)+(high===low?'':' – '+money(high)));
+ add('small',(amount<high?'Some options fit. ':'Within budget. ')+money(amount-low)+' left at the starting price.');
+ const link=add('a','View options & order ↗');const u=new URL(url);u.search=new URLSearchParams({utm_source:source(),utm_medium:'referral',utm_campaign:'instads_toolkit',utm_content:'budget_'+u.pathname.split('/')[2]});link.href=u.href;link.target='_blank';link.rel='noopener';box.append(wrap)
+ }}
+function mode(isBudget){
+ $('#planner').hidden=!isBudget; $('article').hidden=isBudget;$('.guide').hidden=isBudget;
+ $('#budgetTab').setAttribute('aria-pressed',isBudget);
+ if(isBudget){document.querySelectorAll('nav button:not(#budgetTab)').forEach(el=>el.setAttribute('aria-pressed',false));showBudget()}
+}
 function select(i){
+ mode(false);
+ $('#advice').textContent=advice[i];
+ $('#share').textContent='Share this calculator ↗';
+ $('#share').onclick=async()=>{const link=(location.protocol==='https:'?location.origin+location.pathname:site)+'#'+ids[i];try{await navigator.clipboard.writeText(link);$('#share').textContent='Link copied · inputs excluded'}catch{prompt('Copy this calculator link',link)}};
+ document.querySelectorAll('header a,.brand a,footer a').forEach((el,k)=>{const target=new URL(el.href);target.search=new URLSearchParams({utm_source:source(),utm_medium:'referral',utm_campaign:'instads_toolkit',utm_content:ids[i]+'_'+['logo','instagram','youtube','catalog','footer'][k]});el.href=target.href});
  const [name,title,x,y,a,b,m,u,note]=metrics[i];
- document.querySelectorAll('nav button').forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
- $('h2').textContent=title;$('#metric').textContent=title;
+ document.querySelectorAll('nav button:not(#budgetTab)').forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
+ $('article h2').textContent=title;$('#metric').textContent=title;
  $('#formula').textContent=i===1?'(Ending − starting) ÷ starting × 100':x+' ÷ '+y+(m===1?'':' × '+m);
  $('#fields').replaceChildren();
  const inputs=[x,y].map((label,j)=>{const l=document.createElement('label'),v=document.createElement('input');l.textContent=label;v.type='number';v.min=0;v.step=/spend|revenue/.test(label)?'any':'1';v.value=j?b:a;v.oninput=update;l.append(v);$('#fields').append(l);return v});
@@ -33,5 +85,9 @@ function select(i){
  $('#hint').textContent=msg||note}
  $('#clear').onclick=()=>{inputs.forEach(v=>v.value='');update();inputs[0].focus()};$('#reset').onclick=()=>select(i);update()
 }
-metrics.forEach(([name],i)=>{const el=document.createElement('button');el.textContent=name;el.onclick=()=>select(i);$('nav').append(el)});select(0)
+metrics.forEach(([name],i)=>{const el=document.createElement('button');el.textContent=name;el.onclick=()=>select(i);$('nav').append(el)});const budgetTab=document.createElement('button');budgetTab.id='budgetTab';budgetTab.textContent='Budget';budgetTab.onclick=()=>mode(true);$('nav').prepend(budgetTab);
+for(const id of ['money','network','goal'])$('#'+id).oninput=showBudget;
+$('#budgetShare').onclick=async()=>{const u=(location.protocol==='https:'?location.origin+location.pathname:site)+'#budget';try{await navigator.clipboard.writeText(u);$('#budgetShare').textContent='Link copied · budget excluded'}catch{prompt('Copy this calculator link',u)}};
+function start(){const idx=ids.indexOf(location.hash.slice(1));select(Math.max(0,idx));if(idx<0)mode(true)}
+window.addEventListener('hashchange',start);start()
 </script></html>
