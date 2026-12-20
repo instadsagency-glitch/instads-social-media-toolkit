@@ -1,0 +1,37 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Social Media Toolkit · InstAds</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#152e2a;font:16px system-ui}main{max-width:990px;margin:auto;padding:4vw 24px}header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px}a{color:inherit}header a{text-decoration:none;font-size:23px;font-weight:800;letter-spacing:-1px}header b{background:#cbfa8d;border-radius:12px;padding:3px 9px;margin-right:6px}small,footer,p{color:#50625e;line-height:1.55}h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.055em;margin:52px 0 6px}nav{display:flex;flex-wrap:wrap;gap:7px;margin:28px 0 16px}button,input{font:inherit;color:inherit;border:1px solid #ccd5d0;border-radius:12px;padding:12px;background:white}button{cursor:pointer;font-size:14px;font-weight:600}button:hover{border-color:#25765c}button[aria-pressed=true]{background:#133d34;color:white}article{display:grid;grid-template-columns:1fr 1fr;gap:14px}section{background:white;padding:clamp(20px,4vw,40px);border-radius:22px}h2{margin:0 0 22px;letter-spacing:-.04em}label{display:block;font-size:14px;font-weight:600;margin-bottom:16px}input{display:block;margin-top:6px;width:100%;font-size:18px}aside{background:#133d34;color:white;padding:34px;border-radius:22px;display:flex;flex-direction:column;justify-content:center;background-image:repeating-radial-gradient(circle at 108% -28%,transparent 0 19px,#ffffff09 20px 21px)}output{color:#cbfa8d;font-size:clamp(38px,5vw,62px);font-weight:650;letter-spacing:-.05em;overflow-wrap:anywhere}aside p{color:#dbeae4}hr{width:100%;border:0;border-top:1px solid #ffffff40;margin:22px 0}footer{margin-top:22px;font-size:14px}@media(max-width:690px){article{grid-template-columns:1fr}main{padding:22px 14px}h1{margin-top:30px}aside{padding:24px}nav{margin-top:16px}button{padding:10px}footer{flex-wrap:wrap}}
+</style>
+<main><header><a href="https://instads.agency/" target="_blank" rel="noopener"><b>↗</b> InstAds</a><small>7 free calculators</small></header>
+<h1>Social Media Toolkit</h1><p>Choose a metric and replace the sample numbers with your campaign data.</p>
+<nav aria-label="Calculators"></nav><article><section><h2></h2><div id="fields"></div><button id="clear">Clear inputs</button> <button id="reset">Load example</button></section>
+<aside><strong id="metric"></strong><output aria-live="polite"></output><hr><div id="formula"></div><p id="hint"></p></aside></article>
+<footer>Calculations stay in your browser. <a href="https://instads.agency/" target="_blank" rel="noopener">Visit instads.agency ↗</a></footer></main>
+<script>
+const metrics=[
+['Engagement','Engagement by reach','Interactions','Accounts reached',375,7500,100,'%','Add likes, comments, saves and shares. One person can interact more than once.'],
+['Growth','Follower growth','Ending followers','Starting followers',10800,10000,100,'%','Use the same account at both dates. A negative rate means a net loss.'],
+['CTR','Click-through rate','Link clicks','Impressions',420,20000,100,'%','Use link clicks only. Profile visits and other clicks can inflate this rate.'],
+['Conversion','Click-to-order rate','Attributed orders','Link clicks',32,800,100,'%','Match the campaign and attribution window for both counts.'],
+['CPC','Cost per click','Ad spend','Link clicks',2500,500,1,'','The result uses the currency of your ad spend.'],
+['CPM','Cost per 1,000 impressions','Ad spend','Impressions',2500,50000,1000,'','Use impressions, including repeat views. The result uses your spend currency.'],
+['ROAS','Return on ad spend','Attributed revenue','Ad spend',12000,3000,1,'×','Use one currency. This ratio measures revenue per unit of spend, before costs.']
+];
+const $=s=>document.querySelector(s);
+function calculate(i,a,b){return (i===1?a-b:a)/b*metrics[i][6]}
+function select(i){
+ const [name,title,x,y,a,b,m,u,note]=metrics[i];
+ document.querySelectorAll('nav button').forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
+ $('h2').textContent=title;$('#metric').textContent=title;
+ $('#formula').textContent=i===1?'(Ending − starting) ÷ starting × 100':x+' ÷ '+y+(m===1?'':' × '+m);
+ $('#fields').replaceChildren();
+ const inputs=[x,y].map((label,j)=>{const l=document.createElement('label'),v=document.createElement('input');l.textContent=label;v.type='number';v.min=0;v.step=/spend|revenue/.test(label)?'any':'1';v.value=j?b:a;v.oninput=update;l.append(v);$('#fields').append(l);return v});
+ function update(){const [p,q]=inputs.map(v=>v.valueAsNumber);let msg=inputs.some(v=>!v.value)?'Enter both values.':inputs.some(v=>!v.validity.valid||v.valueAsNumber>Number.MAX_SAFE_INTEGER)?'Use nonnegative numbers and whole counts within range.':!q?y+' must be greater than zero.':'';
+ const result=calculate(i,p,q);if(!msg&&!Number.isFinite(result))msg='Values are outside the calculation range.';
+ $('output').textContent=msg?'—':(result!==0&&Math.abs(result)<0.005?result.toExponential(2):result.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}))+u;
+ $('#hint').textContent=msg||note}
+ $('#clear').onclick=()=>{inputs.forEach(v=>v.value='');update();inputs[0].focus()};$('#reset').onclick=()=>select(i);update()
+}
+metrics.forEach(([name],i)=>{const el=document.createElement('button');el.textContent=name;el.onclick=()=>select(i);$('nav').append(el)});select(0)
+</script></html>
